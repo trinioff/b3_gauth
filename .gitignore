@@ -1,0 +1,8 @@
+*.o
+*.d
+serveur
+client
+serveur_tsan
+client_tsan
+gate-auth.log
+tests/serveur_*.log
