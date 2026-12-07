@@ -1,19 +1,19 @@
 CC     = gcc
 CFLAGS = -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Wextra -Werror -g -pthread
 
-all: serveur client
+all: bin/serveur bin/client
 
-serveur: serveur.c net_util.c protocole.c
+bin/serveur: src/serveur.c src/net_util.c src/protocole.c
 	$(CC) $(CFLAGS) -o $@ $^
 
-client: client.c net_util.c
+bin/client: src/client.c src/net_util.c
 	$(CC) $(CFLAGS) -o $@ $^
 
 tsan:
-	$(CC) $(CFLAGS) -fsanitize=thread -o serveur_tsan serveur.c net_util.c protocole.c
-	$(CC) $(CFLAGS) -fsanitize=thread -o client_tsan client.c net_util.c
+	$(CC) $(CFLAGS) -fsanitize=thread -o bin/serveur_tsan src/serveur.c src/net_util.c src/protocole.c
+	$(CC) $(CFLAGS) -fsanitize=thread -o bin/client_tsan src/client.c src/net_util.c
 
 clean:
-	rm -f serveur client serveur_tsan client_tsan
+	rm -rf bin/serveur bin/client bin/serveur_tsan bin/client_tsan bin/*.dSYM
 
 .PHONY: all tsan clean
