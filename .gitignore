@@ -3,3 +3,6 @@ bin/*
 *.dSYM
 *.o
 *.d
+*.log
+*.md
+/tests
